@@ -1,81 +1,91 @@
-# NER Demo: Named Entity Recognition with spaCy and Hugging Face Transformers
+# NER Demo (spaCy + Hugging Face)
 
-This mini-project demonstrates how to perform Named Entity Recognition (NER) on English text using:
-- spaCy's pre-trained English model (`en_core_web_sm`)
-- Hugging Face Transformers model (`dslim/bert-base-NER`)
+This folder contains a small end-to-end demo for **Named Entity Recognition (NER)** on English text using two popular approaches:
 
-## Files
+- **spaCy** (`en_core_web_sm`): classic pipeline-based NER.
+- **Hugging Face Transformers** (`dslim/bert-base-NER`): a transformer-based token classification model.
 
-- `sample_data.txt`: A few example sentences for demonstration.
-- `ner_demo.py`: Main script that loads both models and prints detected entities.
-- `download_spacy_model.py`: Helper to download the spaCy model (run once).
-- `evaluate_ner.py`: (Optional) A simple evaluation script that compares spaCy predictions against a small rule-based label set (for demonstration only).
-- `fine_tune_ner.py`: (Optional) A template for fine-tuning a transformer-based NER model (requires a labeled dataset).
+The scripts load both models and print detected entities for sample inputs.
+
+---
+
+## Contents
+
+- `ner_demo.py`
+  - Main script that reads text from `sample_data.txt`, runs NER with **spaCy** and **Hugging Face**, and prints entities.
+
+- `download_spacy_model.py`
+  - Helper to download the spaCy model (`en_core_web_sm`) once.
+
+- `evaluate_ner.py`
+  - Example/illustrative evaluation script. It creates a small rule-based “pseudo ground truth” and compares it to spaCy predictions.
+  - Not intended as a rigorous benchmark.
+
+- `fine_tune_ner.py`
+  - Template showing how to fine-tune a transformer NER model with a tiny demo dataset.
+  - Uses BIO labels and aligns them to subword tokens.
+
+- `inspect_dataset.py`
+  - Utility to inspect the `conll2003` dataset (via Hugging Face `datasets`).
+
+- `sample_data.txt` and `sample_data2.txt`
+  - Example sentences used for running the demo.
+
+- `test_sample2.py`
+  - Runs the demo on `sample_data2.txt`.
+
+- `requirements.txt`
+  - Python dependencies for running the scripts.
+
+---
 
 ## Setup
 
-1. **Create a virtual environment (optional but recommended):**
-   ```bash
-   python -m venv venv
-   .\venv\Scripts\activate
-   ```
+### 1) Create and activate a virtual environment (recommended)
 
-2. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+python -m venv venv
+.
+venv\Scripts\activate
+```
 
-3. **Download the spaCy model:**
-   ```bash
-   python download_spacy_model.py
-   ```
-   (This will download `en_core_web_sm` if not already present.)
+### 2) Install dependencies
 
-## Usage
+```bash
+pip install -r requirements.txt
+```
 
-Run the demo:
+### 3) Download the spaCy model
+
+```bash
+python download_spacy_model.py
+```
+
+---
+
+## Run the demo
+
 ```bash
 python ner_demo.py
 ```
 
-You will see output similar to:
+To run the demo on the second sample file:
 
+```bash
+python test_sample2.py
 ```
-=== Named Entity Recognition Demo ===
 
-Loading spaCy model...
-spaCy model loaded.
-
-Loading Hugging Face model (this may take a moment)...
-Hugging Face model loaded.
-
---- Sentence 1 ---
-Text: Apple Inc. is planning to open a new store in Cupertino next month.
-
-spaCy entities:
-  - Apple Inc. (ORG) [0:10]
-  - Cupertino (LOC) [41:50]
-
-Hugging Face entities:
-  - Apple Inc. (ORG) [score: 0.99]
-  - Cupertino (LOC) [score: 0.98]
-
-...
-```
+---
 
 ## Notes
 
-- The Hugging Face model (`dslim/bert-base-NER`) uses the `aggregation_strategy="simple"` to merge subword tokens.
-- The evaluation script (`evaluate_ner.py`) is for illustrative purposes only; it uses a very simple rule-based labeling to compute pseudo-metrics.
-- For a real-world application, you would need a properly annotated dataset (e.g., CoNLL-2003) and consider fine-tuning the model on your domain.
+- The Hugging Face pipeline uses `aggregation_strategy="simple"` to combine subword tokens into entity spans.
+- The included evaluation and fine-tuning scripts are for learning/demonstration purposes.
+- For real projects, you’ll want a properly annotated dataset and a rigorous train/eval split.
 
-## Next Steps
-
-- Replace the sample data with your own news articles or documents.
-- Experiment with different spaCy models (e.g., `en_core_web_trf` for transformer-based spaCy).
-- Fine-tune the Hugging Face model on a domain-specific dataset using the `fine_tune_ner.py` template as a starting point.
-- Build a simple web interface with Gradio or Streamlit for interactive use.
+---
 
 ## License
 
-This is a demo project for educational purposes.
+Educational/demo project.
+
