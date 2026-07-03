@@ -1,0 +1,10 @@
+# Core NLP libraries
+spacy>=3.7
+transformers>=4.35
+torch>=2.0
+# For dataset loading (optional)
+datasets>=2.14
+# For evaluation
+seqeval>=1.2
+# For interactive demo (optional)
+gradio>=4.0
